@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ironveil Industrial Corporation — Registre des Mandats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --brass: #B8860B;
+  --brass-light: #D4A017;
+  --brass-pale: #F5E6A3;
+  --brass-dark: #7A5C00;
+  --brass-border: #5A4400;
+  --copper: #8B4513;
+  --copper-light: #CD7F32;
+  --iron: #1C1408;
+  --iron-mid: #2A1F08;
+  --iron-light: #3A2A10;
+  --iron-panel: #120D04;
+  --parchment: #F4ECD8;
+  --parchment-dark: #E8D5A3;
+  --parchment-deep: #C4A96A;
+  --parchment-muted: #A08040;
+  --steam: #7A9A9C;
+  --ink: #1A1008;
+  --red-wax: #8B1A1A;
+  --green-ok: #3A6A10;
+  --green-ok-light: #5A9A20;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0D0905;
+  font-family: 'Crimson Text', Georgia, serif;
+  color: var(--parchment);
+  min-height: 100vh;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(184,134,11,0.03) 40px, rgba(184,134,11,0.03) 41px),
+    repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(184,134,11,0.03) 40px, rgba(184,134,11,0.03) 41px);
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0D0905; }
+::-webkit-scrollbar-thumb { background: var(--brass-dark); border-radius: 0; }
+
+/* ─── LAYOUT ─── */
+.app { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+/* ─── HEADER ─── */
+.site-header {
+  border: 2px solid var(--brass);
+  background: var(--iron);
+  position: relative;
+  padding: 2.5rem 3rem 1.5rem;
+  margin-bottom: 24px;
+  text-align: center;
+}
+.site-header::before {
+  content: '';
+  position: absolute; inset: 6px;
+  border: 1px solid var(--brass-border);
+  pointer-events: none;
+}
+.rivet { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--brass-light); border: 2px solid var(--brass-dark); }
+.rivet.tl { top: 14px; left: 14px; }
+.rivet.tr { top: 14px; right: 14px; }
+.rivet.bl { bottom: 14px; left: 14px; }
+.rivet.br { bottom: 14px; right: 14px; }
+
+.corp-name {
+  font-family: 'Cinzel', serif;
+  font-size: 32px; font-weight: 700;
+  color: var(--brass-light);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.corp-sub {
+  font-family: 'Cinzel', serif;
+  font-size: 10px; letter-spacing: .3em;
+  color: var(--brass-dark);
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+.ornament {
+  display: flex; align-items: center; gap: 12px;
+  justify-content: center; margin: 14px 0 8px;
+}
+.orn-line { height: 1px; width: 100px; background: var(--brass-dark); }
+.orn-gem { width: 9px; height: 9px; background: var(--copper-light); transform: rotate(45deg); }
+
+/* ─── PRESSURE BAR ─── */
+.pressure-wrap {
+  border: 1.5px solid var(--brass-border);
+  background: var(--iron-panel);
+  padding: 12px 20px;
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 16px;
+}
+.pressure-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px; letter-spacing: .2em;
+  color: var(--brass); text-transform: uppercase;
+  white-space: nowrap;
+}
+.gauge-track {
+  flex: 1; height: 16px;
+  background: #0D0905;
+  border: 1.5px solid var(--brass-border);
+  position: relative; overflow: hidden;
+}
+.gauge-fill {
+  height: 100%; background: var(--brass);
+  transition: width .8s ease;
+  position: relative;
+}
+.gauge-fill::after {
+  content: ''; position: absolute; right: 0; top: 0; bottom: 0;
+  width: 4px; background: var(--brass-light);
+}
+.gauge-segments {
+  position: absolute; inset: 0;
+  display: flex;
+}
+.gauge-seg { flex: 1; border-right: 1px solid rgba(0,0,0,.4); }
+.pressure-pct {
+  font-family: 'Cinzel', serif;
+  font-size: 12px; color: var(--brass-light);
+  font-weight: 600; white-space: nowrap;
+  min-width: 70px; text-align: right;
+}
+
+/* ─── NAV TABS ─── */
+.nav-tabs {
+  display: flex; gap: 0;
+  border-bottom: 2px solid var(--brass-dark);
+  margin-bottom: 0;
+  flex-wrap: wrap;
+}
+.nav-tab {
+  font-family: 'Cinzel', serif;
+  font-size: 11px; letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--parchment-muted);
+  border: none;
+  border-right: 1px solid var(--brass-border);
+  border-bottom: 2px solid transparent;
+  padding: 10px 16px;
+  cursor: pointer;
+  background: transparent;
+  transition: all .15s;
+  position: relative; bottom: -2px;
+}
+.nav-tab:hover { color: var(--parchment-dark); background: var(--iron-mid); }
+.nav-tab.active {
+  color: var(--brass-light);
+  border-bottom: 2px solid var(--brass-light);
+  background: var(--iron);
+}
+.nav-tab i { margin-right: 6px; font-size: 12px; }
+
+/* ─── MAIN GRID ─── */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* ─── PANEL ─── */
+.panel {
+  border: 1.5px solid var(--brass-border);
+  background: var(--iron);
+}
+.panel-header {
+  background: var(--iron-panel);
+  border-bottom: 1px solid var(--brass-border);
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.panel-title {
+  font-family: 'Cinzel', serif;
+  font-size: 11px; letter-spacing: .15em;
+  color: var(--brass); text-transform: uppercase;
+}
+.panel-body { padding: 16px; }
+
+/* ─── PAGE: OBJECTIVES ─── */
+.page { display: none; }
+.page.active { display: block; }
+
+.arc-selector {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 20px;
+}
+.arc-btn {
+  font-family: 'Cinzel', serif;
+  font-size: 10px; letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border: 1px solid var(--brass-border);
+  background: transparent;
+  color: var(--parchment-muted);
+  cursor: pointer; transition: all .15s;
+}
+.arc-btn:hover { background: var(--iron-mid); color: var(--parchment-dark); }
+.arc-btn.active {
+  background: var(--brass-dark);
+  color: var(--parchment);
+  border-color: var(--brass);
+}
+
+.arc-hero {
+  border: 1px solid var(--brass-border);
+  background: var(--iron-panel);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.arc-num {
+  font-family: 'Cinzel', serif;
+  font-size: 42px; font-weight: 700;
+  color: var(--brass-dark); line-height: 1;
+  flex-shrink: 0;
+}
+.arc-name {
+  font-family: 'Cinzel', serif;
+  font-size: 20px; font-weight: 600;
+  color: var(--brass-light);
+  margin-bottom: 4px;
+}
+.arc-tagline {
+  font-family: 'IM Fell English', serif;
+  font-style: italic; font-size: 14px;
+  color: var(--parchment-deep);
+}
+
+.obj-list { display: flex; flex-direction: column; gap: 8px; }
+
+.obj-card {
+  border: 1px solid var(--brass-border);
+  background: var(--iron-panel);
+  display: flex; cursor: pointer;
+  transition: border-color .15s;
+  position: relative;
+}
+.obj-card:hover { border-color: var(--brass-dark); }
+.obj-card.done { border-color: #2A4A10; }
+.obj-card.done .obj-side { background: #0D1A05; }
+
+.obj-side {
+  width: 52px; flex-shrink: 0;
+  background: #090604;
+  border-right: 1px solid var(--brass-border);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 6px; padding: 10px 4px;
+}
+.obj-cb {
+  width: 22px; height: 22px;
+  border: 2px solid var(--brass-dark);
+  display: flex; align-items: center; justify-content: center;
+  transition: all .15s; font-size: 12px; color: var(--parchment);
+}
+.obj-cb.checked { background: var(--green-ok); border-color: var(--green-ok-light); }
+.obj-num {
+  font-family: 'Cinzel', serif; font-size: 9px;
+  color: #5A4A20; letter-spacing: .1em;
+}
+
+.obj-body { padding: 10px 14px; flex: 1; min-width: 0; }
+.badge-imperatif {
+  display: inline-block;
+  font-family: 'Cinzel', serif; font-size: 8px;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: var(--copper-light);
+  border: 1px solid var(--copper);
+  padding: 1px 6px; margin-bottom: 4px;
+}
+.obj-title {
+  font-family: 'Cinzel', serif; font-size: 13px;
+  font-weight: 600; color: var(--parchment);
+  margin-bottom: 3px;
+}
+.obj-desc {
+  font-family: 'Crimson Text', serif;
+  font-size: 13px; color: var(--parchment-deep);
+  line-height: 1.5; margin-bottom: 6px;
+}
+
+.obj-comments-area { margin-top: 8px; display: none; }
+.obj-card.expanded .obj-comments-area { display: block; }
+
+.comments-list { margin-bottom: 8px; }
+.comment-item {
+  border-left: 2px solid var(--brass-border);
+  padding: 6px 10px;
+  margin-bottom: 6px;
+  background: rgba(0,0,0,.3);
+}
+.comment-meta {
+  display: flex; gap: 8px; align-items: center;
+  margin-bottom: 2px;
+}
+.comment-author {
+  font-family: 'Cinzel', serif; font-size: 10px;
+  color: var(--brass); font-weight: 600;
+}
+.comment-role {
+  font-size: 10px; color: var(--parchment-muted);
+  font-style: italic;
+}
+.comment-date { font-size: 10px; color: #5A4A20; margin-left: auto; }
+.comment-text { font-size: 13px; color: var(--parchment-dark); }
+
+.comment-form { display: flex; gap: 6px; align-items: flex-end; }
+.comment-input {
+  flex: 1; background: #0D0905;
+  border: 1px solid var(--brass-border);
+  color: var(--parchment); font-family: 'Crimson Text', serif;
+  font-size: 13px; padding: 6px 10px;
+  resize: none; height: 36px;
+  outline: none;
+}
+.comment-input:focus { border-color: var(--brass-dark); }
+.btn-small {
+  font-family: 'Cinzel', serif; font-size: 9px;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: 6px 12px; border: 1px solid var(--brass-dark);
+  background: var(--iron-panel); color: var(--brass);
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+  height: 36px;
+}
+.btn-small:hover { background: var(--brass-dark); color: var(--parchment); }
+
+.obj-expand-btn {
+  padding: 4px 10px;
+  background: transparent; border: none;
+  color: var(--parchment-muted); cursor: pointer;
+  font-size: 11px; font-family: 'Cinzel', serif;
+  letter-spacing: .1em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 4px;
+  transition: color .15s;
+}
+.obj-expand-btn:hover { color: var(--brass); }
+
+.obj-icon {
+  width: 40px; flex-shrink: 0;
+  border-left: 1px solid var(--brass-border);
+  display: flex; align-items: center; justify-content: center;
+  color: #5A4A20; font-size: 16px;
+}
+.obj-card.done .obj-icon { color: var(--green-ok); }
+
+/* ─── MEMBRES ─── */
+.members-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-bottom: 16px;
+}
+.member-card {
+  border: 1px solid var(--brass-border);
+  background: var(--iron-panel);
+  padding: 14px;
+  position: relative;
+}
+.member-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--iron-mid);
+  border: 2px solid var(--brass-dark);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cinzel', serif; font-size: 16px; font-weight: 600;
+  color: var(--brass-light);
+  margin-bottom: 10px;
+}
+.member-name {
+  font-family: 'Cinzel', serif; font-size: 14px;
+  color: var(--parchment); font-weight: 600;
+  margin-bottom: 2px;
+}
+.member-role-badge {
+  display: inline-block;
+  font-family: 'Cinzel', serif; font-size: 9px;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: 2px 8px; margin-bottom: 6px;
+  border: 1px solid;
+}
+.member-mc {
+  font-size: 12px; color: var(--parchment-muted);
+}
+.member-stats {
+  margin-top: 8px; padding-top: 8px;
+  border-top: 1px solid var(--brass-border);
+  display: flex; gap: 16px;
+}
+.stat { text-align: center; }
+.stat-val {
+  font-family: 'Cinzel', serif; font-size: 16px;
+  color: var(--brass-light); display: block;
+}
+.stat-label { font-size: 10px; color: var(--parchment-muted); }
+
+.member-delete {
+  position: absolute; top: 8px; right: 8px;
+  background: transparent; border: none;
+  color: #5A3A20; cursor: pointer; font-size: 12px;
+  transition: color .15s;
+}
+.member-delete:hover { color: var(--red-wax); }
+
+/* ─── ROLES COLORS ─── */
+.role-Directeur-General { color: #D4A017; border-color: #D4A017; }
+.role-Ingenieur-en-Chef { color: #CD7F32; border-color: #CD7F32; }
+.role-Amiral { color: #7AB8D4; border-color: #7AB8D4; }
+.role-Chef-Militaire { color: #C43A3A; border-color: #C43A3A; }
+.role-Directeur-Logistique { color: #7AC47A; border-color: #7AC47A; }
+.role-Responsable-Agriculture { color: #9ABA5A; border-color: #9ABA5A; }
+.role-Ouvrier { color: #8A8A6A; border-color: #8A8A6A; }
+.role-Espion { color: #AA7ACC; border-color: #AA7ACC; }
+
+/* ─── FORMS ─── */
+.form-row { margin-bottom: 12px; }
+.form-label {
+  display: block;
+  font-family: 'Cinzel', serif; font-size: 10px;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: var(--brass); margin-bottom: 4px;
+}
+.form-input, .form-select {
+  width: 100%; background: #0D0905;
+  border: 1px solid var(--brass-border);
+  color: var(--parchment); font-family: 'Crimson Text', serif;
+  font-size: 14px; padding: 7px 10px; outline: none;
+  appearance: none;
+}
+.form-input:focus, .form-select:focus { border-color: var(--brass-dark); }
+.form-select option { background: #1C1408; }
+
+.btn-primary {
+  font-family: 'Cinzel', serif; font-size: 11px;
+  letter-spacing: .15em; text-transform: uppercase;
+  padding: 9px 20px; border: 1.5px solid var(--brass);
+  background: var(--iron-panel); color: var(--brass-light);
+  cursor: pointer; transition: all .15s; width: 100%;
+}
+.btn-primary:hover { background: var(--brass-dark); color: var(--parchment); }
+
+.btn-danger {
+  font-family: 'Cinzel', serif; font-size: 10px;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: 7px 14px; border: 1px solid #5A1A1A;
+  background: transparent; color: #A04040;
+  cursor: pointer; transition: all .15s;
+}
+.btn-danger:hover { background: #3A0A0A; color: #D05050; }
+
+/* ─── JOURNAL ─── */
+.journal-entry {
+  border-left: 3px solid var(--brass-dark);
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  background: var(--iron-panel);
+  border: 1px solid var(--brass-border);
+  border-left: 3px solid var(--brass);
+}
+.journal-meta {
+  display: flex; gap: 10px; align-items: center;
+  margin-bottom: 4px;
+}
+.journal-author {
+  font-family: 'Cinzel', serif; font-size: 11px;
+  color: var(--brass); font-weight: 600;
+}
+.journal-date { font-size: 11px; color: #5A4A20; }
+.journal-obj { font-size: 11px; color: var(--parchment-muted); margin-left: auto; font-style: italic; }
+.journal-text { font-size: 14px; color: var(--parchment-dark); line-height: 1.6; }
+.journal-empty { font-family: 'IM Fell English', serif; font-style: italic; color: var(--parchment-muted); text-align: center; padding: 24px; }
+
+/* ─── ROLES PAGE ─── */
+.roles-grid { display: flex; flex-direction: column; gap: 10px; }
+.role-row {
+  border: 1px solid var(--brass-border);
+  background: var(--iron-panel);
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.role-color-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+.role-name { font-family: 'Cinzel', serif; font-size: 13px; color: var(--parchment); flex: 1; }
+.role-desc { font-size: 13px; color: var(--parchment-muted); flex: 2; }
+.role-count { font-family: 'Cinzel', serif; font-size: 11px; color: var(--brass-dark); white-space: nowrap; }
+
+/* ─── SEAL ─── */
+.seal-footer {
+  text-align: center;
+  padding: 1.5rem;
+  border-top: 1.5px solid var(--brass-border);
+  margin-top: 24px;
+}
+.seal-text { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: .2em; color: #5A4A20; text-transform: uppercase; }
+.seal-circle {
+  width: 56px; height: 56px; border-radius: 50%;
+  border: 2px solid var(--brass-dark); margin: 8px auto;
+  display: flex; align-items: center; justify-content: center;
+}
+.seal-inner {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--brass-border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cinzel', serif; font-size: 14px; color: var(--brass); font-weight: 600;
+}
+
+/* ─── SEPARATOR ─── */
+.section-sep {
+  border: none; border-top: 1px solid var(--brass-border);
+  margin: 16px 0;
+}
+
+/* ─── ACTIVE USER BAR ─── */
+.user-bar {
+  display: flex; gap: 10px; align-items: center;
+  padding: 8px 16px;
+  background: var(--iron-panel);
+  border: 1px solid var(--brass-border);
+  margin-bottom: 16px;
+}
+.user-bar-label { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); }
+.user-bar select { flex: 1; }
+
+/* ─── TOOLTIP / EMPTY ─── */
+.empty-state {
+  text-align: center; padding: 32px 16px;
+  font-family: 'IM Fell English', serif; font-style: italic;
+  color: var(--parchment-muted); font-size: 15px;
+}
+
+@media (max-width: 800px) {
+  .main-grid { grid-template-columns: 1fr; }
+  .members-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ═══ HEADER ═══ -->
+<header class="site-header">
+  <div class="rivet tl"></div><div class="rivet tr"></div>
+  <div class="rivet bl"></div><div class="rivet br"></div>
+  <div class="corp-name">Ironveil Industrial Corporation</div>
+  <div class="corp-sub">Registre des Mandats Opérationnels &mdash; Saison I &mdash; Anno Machinae</div>
+  <div class="ornament"><div class="orn-line"></div><div class="orn-gem"></div><div class="orn-gem" style="background:var(--brass-dark)"></div><div class="orn-gem"></div><div class="orn-line"></div></div>
+</header>
+
+<!-- ═══ PRESSURE ═══ -->
+<div class="pressure-wrap">
+  <div class="pressure-label"><i class="fa-solid fa-gauge-high" style="margin-right:6px"></i>Pression de la Corporation</div>
+  <div class="gauge-track">
+    <div class="gauge-fill" id="gauge-fill" style="width:0%"></div>
+    <div class="gauge-segments" id="gauge-segs"></div>
+  </div>
+  <div class="pressure-pct" id="gauge-pct">0 / 0 mandats</div>
+</div>
+
+<!-- ═══ USER BAR ═══ -->
+<div class="user-bar">
+  <span class="user-bar-label"><i class="fa-solid fa-user-gear" style="margin-right:4px"></i>Vous êtes :</span>
+  <select class="form-select" id="active-user-select" style="background:#0D0905;border:1px solid var(--brass-border);color:var(--parchment);font-family:'Crimson Text',serif;font-size:13px;padding:4px 8px;flex:1;outline:none" onchange="setActiveUser(this.value)">
+    <option value="">— Choisir votre personnage —</option>
+  </select>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav-tabs" id="main-nav">
+  <button class="nav-tab active" onclick="showPage('objectives',this)"><i class="fa-solid fa-scroll"></i>Mandats</button>
+  <button class="nav-tab" onclick="showPage('members',this)"><i class="fa-solid fa-users"></i>Membres</button>
+  <button class="nav-tab" onclick="showPage('roles',this)"><i class="fa-solid fa-medal"></i>Rangs & Rôles</button>
+  <button class="nav-tab" onclick="showPage('journal',this)"><i class="fa-solid fa-book-open"></i>Journal</button>
+</nav>
+
+<!-- ═══ PAGE : MANDATS ═══ -->
+<div id="page-objectives" class="page active" style="padding-top:20px">
+  <div class="main-grid">
+    <div>
+      <!-- Arc selector -->
+      <div class="arc-selector" id="arc-selector"></div>
+      <!-- Arc hero -->
+      <div class="arc-hero" id="arc-hero"></div>
+      <!-- Objectives -->
+      <div class="obj-list" id="obj-list"></div>
+    </div>
+    <!-- Sidebar -->
+    <div>
+      <div class="panel" style="margin-bottom:16px">
+        <div class="panel-header">
+          <i class="fa-solid fa-chart-simple" style="color:var(--brass);font-size:12px"></i>
+          <span class="panel-title">Progression par arc</span>
+        </div>
+        <div class="panel-body" id="sidebar-progress"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <i class="fa-solid fa-users" style="color:var(--brass);font-size:12px"></i>
+          <span class="panel-title">Équipage actif</span>
+        </div>
+        <div class="panel-body" id="sidebar-members"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE : MEMBRES ═══ -->
+<div id="page-members" class="page" style="padding-top:20px">
+  <div class="main-grid">
+    <div>
+      <div class="members-grid" id="members-grid"></div>
+    </div>
+    <div>
+      <div class="panel">
+        <div class="panel-header">
+          <i class="fa-solid fa-user-plus" style="color:var(--brass);font-size:12px"></i>
+          <span class="panel-title">Enrôler un agent</span>
+        </div>
+        <div class="panel-body">
+          <div class="form-row">
+            <label class="form-label">Nom du personnage</label>
+            <input class="form-input" id="new-member-name" placeholder="ex: Lord Ferrick" maxlength="24">
+          </div>
+          <div class="form-row">
+            <label class="form-label">Pseudo Minecraft</label>
+            <input class="form-input" id="new-member-mc" placeholder="ex: FerrickBuild" maxlength="16">
+          </div>
+          <div class="form-row">
+            <label class="form-label">Rang attribué</label>
+            <select class="form-select" id="new-member-role">
+              <option value="Ouvrier">Ouvrier</option>
+              <option value="Directeur-Logistique">Directeur Logistique</option>
+              <option value="Ingenieur-en-Chef">Ingénieur en Chef</option>
+              <option value="Amiral">Amiral</option>
+              <option value="Chef-Militaire">Chef Militaire</option>
+              <option value="Responsable-Agriculture">Responsable Agriculture</option>
+              <option value="Espion">Espion</option>
+              <option value="Directeur-General">Directeur Général</option>
+            </select>
+          </div>
+          <button class="btn-primary" onclick="addMember()">
+            <i class="fa-solid fa-stamp" style="margin-right:6px"></i>Enrôler dans la Corporation
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE : RÔLES ═══ -->
+<div id="page-roles" class="page" style="padding-top:20px">
+  <div class="roles-grid" id="roles-grid"></div>
+  <hr class="section-sep" style="margin-top:24px">
+  <div class="panel" style="margin-top:16px">
+    <div class="panel-header">
+      <i class="fa-solid fa-pen-nib" style="color:var(--brass);font-size:12px"></i>
+      <span class="panel-title">Modifier le rang d'un membre</span>
+    </div>
+    <div class="panel-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:flex-end">
+        <div>
+          <label class="form-label">Membre</label>
+          <select class="form-select" id="promote-member"></select>
+        </div>
+        <div>
+          <label class="form-label">Nouveau rang</label>
+          <select class="form-select" id="promote-role">
+            <option value="Ouvrier">Ouvrier</option>
+            <option value="Directeur-Logistique">Directeur Logistique</option>
+            <option value="Ingenieur-en-Chef">Ingénieur en Chef</option>
+            <option value="Amiral">Amiral</option>
+            <option value="Chef-Militaire">Chef Militaire</option>
+            <option value="Responsable-Agriculture">Responsable Agriculture</option>
+            <option value="Espion">Espion</option>
+            <option value="Directeur-General">Directeur Général</option>
+          </select>
+        </div>
+        <button class="btn-small" onclick="promoteMember()" style="height:38px">
+          <i class="fa-solid fa-arrow-up"></i> Promouvoir
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE : JOURNAL ═══ -->
+<div id="page-journal" class="page" style="padding-top:20px">
+  <div class="main-grid">
+    <div>
+      <div id="journal-list"></div>
+    </div>
+    <div>
+      <div class="panel">
+        <div class="panel-header">
+          <i class="fa-solid fa-quill" style="color:var(--brass);font-size:12px"></i>
+          <span class="panel-title">Inscrire une entrée</span>
+        </div>
+        <div class="panel-body">
+          <div class="form-row">
+            <label class="form-label">Auteur (vous)</label>
+            <input class="form-input" id="journal-author-display" readonly style="opacity:.6">
+          </div>
+          <div class="form-row">
+            <label class="form-label">Mandat concerné (optionnel)</label>
+            <select class="form-select" id="journal-obj-select">
+              <option value="">— Aucun mandat spécifique —</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label class="form-label">Rapport de terrain</label>
+            <textarea class="form-input" id="journal-text" rows="5" placeholder="Consignez ici les événements marquants, décisions, incidents..." style="height:auto;resize:vertical"></textarea>
+          </div>
+          <button class="btn-primary" onclick="addJournalEntry()">
+            <i class="fa-solid fa-feather-pointed" style="margin-right:6px"></i>Sceller l'entrée
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="seal-footer">
+  <div class="seal-text">Scellé par le Conseil des Directeurs &mdash; Anno Machinae I &mdash; Ironveil Industrial Corporation</div>
+  <div class="seal-circle"><div class="seal-inner">IIC</div></div>
+  <div class="seal-text" style="margin-top:6px;font-size:8px">Toutes données conservées localement dans votre navigateur</div>
+</footer>
+
+</div><!-- end .app -->
+
+<script>
+/* ══════════════════════════════════════════
+   DATA
+══════════════════════════════════════════ */
+const ROLES_DEF = [
+  { key:'Directeur-General',   label:'Directeur Général',      color:'#D4A017', desc:'Autorité suprême de la Corporation. Droit de veto absolu sur toute décision stratégique.' },
+  { key:'Ingenieur-en-Chef',   label:'Ingénieur en Chef',      color:'#CD7F32', desc:'Responsable du réseau mécanique Create. Conserve tous les schématics. Supervise les lignes de production.' },
+  { key:'Amiral',              label:'Amiral de la Flotte',    color:'#7AB8D4', desc:'Commande les navires aériens. Doctrine de déploiement, maintenance de la flotte, brevets de navigation.' },
+  { key:'Chef-Militaire',      label:'Chef Militaire',         color:'#C43A3A', desc:'Dirige les opérations armées, la fortification du QG et la doctrine de défense de la Corporation.' },
+  { key:'Directeur-Logistique',label:'Directeur Logistique',   color:'#7AC47A', desc:'Supervise le réseau ferroviaire, les routes de cargo et la chaîne d\'approvisionnement.' },
+  { key:'Responsable-Agriculture',label:'Responsable Agriculture',color:'#9ABA5A', desc:'Gère les fermes industrielles et garantit l\'autosuffisance alimentaire de la Corporation.' },
+  { key:'Espion',              label:'Agent des Ombres',        color:'#AA7ACC', desc:'Missions secrètes et renseignement. Son existence n\'est pas officiellement reconnue.' },
+  { key:'Ouvrier',             label:'Ouvrier Contractuel',    color:'#8A8A6A', desc:'Personnel de base de la Corporation. Peut monter en grade selon ses contributions documentées.' },
+];
+
+const ARCS = [
+  { id:0, num:'I',     name:'Fondation de la Corporation', tagline:'Poser les fondements de l\'empire. Rien de grand ne s\'édifie sur du sable.',
+    objectives:[
+      { title:'Acte de Fondation', essential:true, icon:'fa-building', desc:'Ériger un QG digne — salle du conseil, dortoirs distincts, enseigne visible depuis les airs. Une boîte en bois n\'est pas un empire.' },
+      { title:'Première Ligne de Production', essential:true, icon:'fa-gears', desc:'Automatiser entièrement un matériau de base via Create avant d\'en extraire manuellement le moindre lingot.' },
+      { title:'Désignation de l\'Ingénieur en Chef', essential:false, icon:'fa-user-gear', desc:'Un joueur prend le titre. Son bureau conserve les schématics de toutes les machines actives de la Corporation.' },
+      { title:'Le Premier Contrat', essential:true, icon:'fa-file-signature', desc:'Chaque membre choisit un rôle officiel et le tient réellement tout au long de la partie.' },
+      { title:'Le Livre des Règles', essential:false, icon:'fa-book', desc:'Rédiger in-game la charte de la Corporation : territoire, loi sur le PvP, sanctions, hiérarchie. Déposée aux Archives.' },
+    ]},
+  { id:1, num:'II',    name:'Réseau & Territoire', tagline:'Un empire sans routes n\'est qu\'un tas de pierres. Connecter, nommer, contrôler.',
+    objectives:[
+      { title:'Premier Train de Cargo', essential:true, icon:'fa-train', desc:'Relier deux exploitations distantes de 500 blocs minimum par voie ferrée avec chargement automatique des wagons.' },
+      { title:'La Carte de l\'Empire', essential:false, icon:'fa-map', desc:'Cartographier et nommer 10 zones d\'intérêt sur la World Map. Chaque zone reçoit un nom de code classifié.' },
+      { title:'Avant-Poste de Frontière', essential:true, icon:'fa-tower-observation', desc:'Bâtir un avant-poste fortifié à 1000 blocs du QG, raccordé au réseau ferroviaire, autonome en nourriture et énergie.' },
+      { title:'La Route de la Soie', essential:false, icon:'fa-route', desc:'Système de livraison automatisée QG↔Avant-poste : le train décharge seul, les convoyeurs trient seuls.' },
+      { title:'Annexion', essential:false, icon:'fa-flag', desc:'Identifier un biome rare, y planter l\'emblème de la Corporation, l\'intégrer au réseau logistique sous 72h.' },
+    ]},
+  { id:2, num:'III',   name:'Programme Aéronautique', tagline:'Ceux qui contrôlent le ciel contrôlent le monde. Construire. Voler. Dominer.',
+    objectives:[
+      { title:'Vol Inaugural', essential:true, icon:'fa-parachute-box', desc:'Premier dirigeable fonctionnel. Décoller du QG, survoler le réseau ferroviaire, atterrir. Capture d\'écran obligatoire.' },
+      { title:'Le Cargo Céleste', essential:true, icon:'fa-box-open', desc:'Navire aérien capable de transporter 5 stacks minimum entre deux points, avec zone de chargement/déchargement automatisée.' },
+      { title:'La Flotte de la Corporation', essential:true, icon:'fa-ship', desc:'Trois navires distincts (cargo, éclaireur, militaire), chacun avec un nom et un capitaine attitré inscrit au registre.' },
+      { title:'Nomination de l\'Amiral', essential:false, icon:'fa-crown', desc:'Un joueur est élevé au rang d\'Amiral. Il commande les départs, la maintenance et la doctrine de déploiement.' },
+      { title:'Opération Tempête', essential:false, icon:'fa-bolt', desc:'Mission coordonnée avec 2 navires minimum pour piller une structure de grande envergure. Briefing obligatoire avant décollage.' },
+      { title:'La Ligne Aérienne de Ravitaillement', essential:false, icon:'fa-chart-bar', desc:'Remplacer une route ferrée par une route de cargo aérienne. Comparer les performances. Consigner le verdict aux Archives.' },
+    ]},
+  { id:3, num:'IV',    name:'Doctrine Militaire', tagline:'La paix est un contrat. Le canon, une clause de résiliation.',
+    objectives:[
+      { title:'L\'Arsenal', essential:true, icon:'fa-gun', desc:'Automatiser intégralement la production de munitions via Create. Zéro intervention manuelle sur la chaîne de fabrication.' },
+      { title:'Fortification du QG', essential:true, icon:'fa-shield-halved', desc:'Murs, tours de guet, postes de tir intégrés à l\'architecture. Acier et béton uniquement. Aucune palissade en bois.' },
+      { title:'Premier Tir de Canon', essential:false, icon:'fa-crosshairs', desc:'Tirer un obus Create Big Cannons sur une cible construite à 100+ blocs. L\'entrepôt ennemi fictif doit être détruit.' },
+      { title:'Défense Aérienne', essential:false, icon:'fa-satellite-dish', desc:'Concevoir un canon anti-aérien orientable sur le toit du QG, capable de viser manuellement tout navire entrant.' },
+      { title:'Opération Décapitation', essential:false, icon:'fa-skull-crossbones', desc:'Vaincre un boss L\'Ender\'s Cataclysm avec armes à feu exclusivement. Stratégie militaire soumise au Conseil avant l\'assaut.' },
+      { title:'Le Tribunal de Guerre', essential:false, icon:'fa-scale-balanced', desc:'Après toute catastrophe majeure : conseil de crise roleplay, causes identifiées, responsables désignés, mesures consignées.' },
+    ]},
+  { id:4, num:'V',     name:'Autosuffisance & Économie', tagline:'La machine doit se nourrir elle-même. Toujours. Sans exception.',
+    objectives:[
+      { title:'La Ferme Industrielle', essential:true, icon:'fa-seedling', desc:'Automatiser récolte ET replantation de 3 cultures minimum. Sortie minimale : 5 stacks/heure par culture.' },
+      { title:'Le Restaurant de la Corporation', essential:false, icon:'fa-utensils', desc:'Construire une cantine Farmer\'s Delight avec menu affiché. Repas buff obligatoire avant toute expédition.' },
+      { title:'Autosuffisance Totale', essential:false, icon:'fa-recycle', desc:'Pendant 3 jours réels : zéro ressource récoltée à la main. Toute infraction est consignée dans le livre des règles.' },
+      { title:'Le Marché Noir', essential:false, icon:'fa-eye-slash', desc:'Un joueur reçoit secrètement une mission d\'accumulation cachée. Révélation au conseil le moment venu.' },
+    ]},
+  { id:5, num:'VI',    name:'Architecture & Prestige', tagline:'L\'industrie peut être belle. Elle doit l\'être. La laideur est un aveu de faiblesse.',
+    objectives:[
+      { title:'Le Skyline de la Corporation', essential:true, icon:'fa-city', desc:'Le QG est reconnaissable à 200 blocs. Tour centrale, cheminée industrielle, quai d\'amarrage pour les dirigeables.' },
+      { title:'L\'Usine Cathédrale', essential:false, icon:'fa-industry', desc:'Salle de production principale 30×30 minimum : verrières en verre coloré, mezzanines, engrenages visibles depuis l\'entrée.' },
+      { title:'Le Mémorial', essential:false, icon:'fa-monument', desc:'Chaque navire perdu ou catastrophe donne lieu à un mémorial in-situ avec plaque nominative et date.' },
+      { title:'La Vitrine Technologique', essential:false, icon:'fa-microscope', desc:'Salle d\'exposition au QG présentant chaque machine Create maîtrisée, avec panneau explicatif. Musée de votre génie.' },
+      { title:'La Capitale Rivale', essential:false, icon:'fa-ghost', desc:'Un joueur érige secrètement une ville rivale fictive à distance. Elle devient objectif militaire ou diplomatique.' },
+    ]},
+  { id:6, num:'VII',   name:'Roleplay & Diplomatie', tagline:'Les guerres se gagnent dans les salles du conseil autant que sur le champ de bataille.',
+    objectives:[
+      { title:'Le Procès', essential:false, icon:'fa-gavel', desc:'Erreur majeure = vrai procès roleplay. Accusé, défenseur, jury. Verdict prononcé solennellement et consigné.' },
+      { title:'L\'Espion', essential:false, icon:'fa-user-secret', desc:'Un joueur est désigné secrètement pour percer le projet caché d\'un autre — sans interrogation directe.' },
+      { title:'La Réunion du Conseil', essential:false, icon:'fa-people-group', desc:'Une fois par semaine réelle : bilan ressources, opérations en cours, vote sur le prochain grand chantier.' },
+      { title:'L\'Héritage', essential:false, icon:'fa-scroll', desc:'Chaque joueur rédige le testament de son personnage in-game. Machines, navires, ressources : à qui revient quoi.' },
+      { title:'Le Traité de Paix', essential:false, icon:'fa-handshake', desc:'Tout conflit inter-joueurs se règle par un traité écrit, signé des deux parties, déposé aux Archives.' },
+    ]},
+  { id:7, num:'∞',     name:'Apothéose', tagline:'L\'empire est accompli. Que l\'histoire retienne le nom de la Corporation.',
+    objectives:[
+      { title:'Le Grand Tour', essential:true, icon:'fa-globe', desc:'Un navire amiral fait le tour complet de la carte en moins de 2h. Tout l\'équipage à bord, ravitaillement calculé à l\'avance.' },
+      { title:'L\'Hégémonie Industrielle', essential:true, icon:'fa-trending-up', desc:'Toutes les ressources de base produites automatiquement en quantités supérieures à la consommation. Autosuffisance totale.' },
+      { title:'La Guerre de Succession', essential:false, icon:'fa-chess-king', desc:'Événement final : chaque joueur tente de devenir PDG par moyens légitimes. Règles définies à l\'avance par le Conseil.' },
+      { title:'L\'Exposition Universelle', essential:false, icon:'fa-star', desc:'Inviter des joueurs extérieurs pour une visite guidée officielle. Chaque directeur présente son département à la délégation.' },
+    ]},
+];
+
+/* ══════════════════════════════════════════
+   STATE — localStorage
+══════════════════════════════════════════ */
+function load(key, def){ try{ const v=localStorage.getItem(key); return v!==null?JSON.parse(v):def; }catch(e){ return def; } }
+function save(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+
+let state = {
+  checked: load('iic_checked', {}),
+  members: load('iic_members', []),
+  journal: load('iic_journal', []),
+  comments: load('iic_comments', {}),
+  activeUser: load('iic_activeUser', ''),
+  activeArc: 0,
+  expandedObj: null,
+};
+
+function saveAll(){
+  save('iic_checked', state.checked);
+  save('iic_members', state.members);
+  save('iic_journal', state.journal);
+  save('iic_comments', state.comments);
+  save('iic_activeUser', state.activeUser);
+}
+
+/* ══════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════ */
+function showPage(id, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(id==='objectives') renderObjectives();
+  if(id==='members')    renderMembers();
+  if(id==='roles')      renderRoles();
+  if(id==='journal')    renderJournal();
+}
+
+/* ══════════════════════════════════════════
+   ACTIVE USER
+══════════════════════════════════════════ */
+function setActiveUser(val){
+  state.activeUser = val;
+  saveAll();
+  updateJournalAuthorDisplay();
+}
+function updateUserBar(){
+  const sel = document.getElementById('active-user-select');
+  sel.innerHTML='<option value="">— Choisir votre personnage —</option>';
+  state.members.forEach(m=>{
+    const opt=document.createElement('option');
+    opt.value=m.name; opt.textContent=m.name+' ('+m.mc+')';
+    if(m.name===state.activeUser) opt.selected=true;
+    sel.appendChild(opt);
+  });
+}
+function updateJournalAuthorDisplay(){
+  const el=document.getElementById('journal-author-display');
+  if(el) el.value=state.activeUser||'(choisissez votre personnage en haut)';
+}
+
+/* ══════════════════════════════════════════
+   GAUGE
+══════════════════════════════════════════ */
+function countStats(){
+  let total=0,done=0;
+  ARCS.forEach(a=>a.objectives.forEach((o,i)=>{
+    total++;
+    if(state.checked[a.id+'-'+i]) done++;
+  }));
+  return{total,done};
+}
+function updateGauge(){
+  const{total,done}=countStats();
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('gauge-fill').style.width=pct+'%';
+  document.getElementById('gauge-pct').textContent=done+' / '+total+' mandats ('+pct+'%)';
+  // segments
+  const segs=document.getElementById('gauge-segs');
+  segs.innerHTML='';
+  for(let i=0;i<10;i++){
+    const d=document.createElement('div');
+    d.className='gauge-seg'; segs.appendChild(d);
+  }
+}
+
+/* ══════════════════════════════════════════
+   OBJECTIVES
+══════════════════════════════════════════ */
+function renderObjectives(){
+  renderArcSelector();
+  renderArcHero();
+  renderObjList();
+  renderSidebarProgress();
+  renderSidebarMembers();
+  updateGauge();
+}
+
+function renderArcSelector(){
+  const el=document.getElementById('arc-selector');
+  el.innerHTML='';
+  ARCS.forEach((a,i)=>{
+    const btn=document.createElement('button');
+    btn.className='arc-btn'+(i===state.activeArc?' active':'');
+    btn.textContent='Arc '+a.num;
+    btn.onclick=()=>{ state.activeArc=i; state.expandedObj=null; renderObjectives(); };
+    el.appendChild(btn);
+  });
+}
+
+function renderArcHero(){
+  const a=ARCS[state.activeArc];
+  const done=a.objectives.filter((o,i)=>state.checked[a.id+'-'+i]).length;
+  document.getElementById('arc-hero').innerHTML=`
+    <div class="arc-num">${a.num}</div>
+    <div>
+      <div class="arc-name">${a.name}</div>
+      <div class="arc-tagline">${a.tagline}</div>
+      <div style="margin-top:8px;font-size:12px;font-family:'Cinzel',serif;color:var(--brass-dark);letter-spacing:.1em">
+        ${done} / ${a.objectives.length} accomplis
+      </div>
+    </div>
+  `;
+}
+
+function renderObjList(){
+  const a=ARCS[state.activeArc];
+  const list=document.getElementById('obj-list');
+  list.innerHTML='';
+  a.objectives.forEach((o,i)=>{
+    const key=a.id+'-'+i;
+    const isDone=!!state.checked[key];
+    const isExp=state.expandedObj===key;
+    const comments=state.comments[key]||[];
+
+    const card=document.createElement('div');
+    card.className='obj-card'+(isDone?' done':'')+(isExp?' expanded':'');
+
+    const commentsHtml=comments.map(c=>`
+      <div class="comment-item">
+        <div class="comment-meta">
+          <span class="comment-author">${esc(c.author)}</span>
+          <span class="comment-role">${esc(c.role||'')}</span>
+          <span class="comment-date">${c.date}</span>
+        </div>
+        <div class="comment-text">${esc(c.text)}</div>
+      </div>
+    `).join('');
+
+    card.innerHTML=`
+      <div class="obj-side">
+        <div class="obj-cb${isDone?' checked':''}" id="cb-${key}" title="Marquer comme accompli">
+          ${isDone?'<i class="fa-solid fa-check"></i>':''}
+        </div>
+        <div class="obj-num">${String(i+1).padStart(2,'0')}</div>
+      </div>
+      <div class="obj-body">
+        ${o.essential?'<div class="badge-imperatif">Mandat Impératif</div>':''}
+        <div class="obj-title">${o.title}</div>
+        <div class="obj-desc">${o.desc}</div>
+        <button class="obj-expand-btn" id="exp-${key}">
+          <i class="fa-solid fa-${isExp?'chevron-up':'comments'}" style="font-size:10px"></i>
+          ${isExp?'Réduire':'Commentaires ('+comments.length+')'}
+        </button>
+        <div class="obj-comments-area">
+          <div class="comments-list">${commentsHtml||'<div style="font-size:12px;color:var(--parchment-muted);font-style:italic;padding:4px 0">Aucun rapport de terrain pour ce mandat.</div>'}</div>
+          <div class="comment-form">
+            <input class="comment-input" id="ci-${key}" placeholder="Votre rapport..." maxlength="300">
+            <button class="btn-small" onclick="addComment('${key}')"><i class="fa-solid fa-feather"></i> Consigner</button>
+          </div>
+        </div>
+      </div>
+      <div class="obj-icon"><i class="fa-solid ${o.icon}"></i></div>
+    `;
+
+    // toggle done
+    card.querySelector('.obj-side').addEventListener('click', e=>{
+      if(e.target.closest('.obj-cb')){
+        state.checked[key]=!state.checked[key];
+        saveAll();
+        renderObjectives();
+      }
+    });
+
+    // toggle expand
+    card.querySelector('#exp-'+key).addEventListener('click', e=>{
+      e.stopPropagation();
+      state.expandedObj = (state.expandedObj===key)?null:key;
+      renderObjList();
+    });
+
+    list.appendChild(card);
+  });
+}
+
+function addComment(key){
+  const input=document.getElementById('ci-'+key);
+  const text=(input?.value||'').trim();
+  if(!text) return;
+  if(!state.activeUser){ alert('Choisissez d\'abord votre personnage en haut de page.'); return; }
+  const member=state.members.find(m=>m.name===state.activeUser);
+  if(!state.comments[key]) state.comments[key]=[];
+  state.comments[key].push({
+    author: state.activeUser,
+    role: member?member.role.replace(/-/g,' '):'',
+    text,
+    date: new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})
+  });
+  saveAll();
+  renderObjList();
+}
+
+function renderSidebarProgress(){
+  const el=document.getElementById('sidebar-progress');
+  el.innerHTML='';
+  ARCS.forEach((a,i)=>{
+    const total=a.objectives.length;
+    const done=a.objectives.filter((o,j)=>state.checked[a.id+'-'+j]).length;
+    const pct=Math.round(done/total*100);
+    const isActive=i===state.activeArc;
+    el.innerHTML+=`
+      <div style="margin-bottom:10px;cursor:pointer" onclick="state.activeArc=${i};state.expandedObj=null;renderObjectives()">
+        <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+          <span style="font-family:'Cinzel',serif;font-size:10px;color:${isActive?'var(--brass-light)':'var(--parchment-muted)'};letter-spacing:.08em">Arc ${a.num}</span>
+          <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--brass-dark)">${done}/${total}</span>
+        </div>
+        <div style="height:5px;background:#0D0905;border:1px solid var(--brass-border)">
+          <div style="height:100%;background:${isActive?'var(--brass-light)':'var(--brass-dark)'};width:${pct}%;transition:width .4s"></div>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function renderSidebarMembers(){
+  const el=document.getElementById('sidebar-members');
+  if(!state.members.length){ el.innerHTML='<div class="empty-state" style="font-size:13px">Aucun membre enrôlé.</div>'; return; }
+  el.innerHTML=state.members.map(m=>{
+    const rd=ROLES_DEF.find(r=>r.key===m.role)||ROLES_DEF[7];
+    return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <div style="width:28px;height:28px;border-radius:50%;background:var(--iron-mid);border:2px solid ${rd.color};display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:10px;color:${rd.color};flex-shrink:0">${m.name.slice(0,2).toUpperCase()}</div>
+      <div>
+        <div style="font-family:'Cinzel',serif;font-size:11px;color:var(--parchment)">${esc(m.name)}</div>
+        <div style="font-size:11px;color:${rd.color}">${rd.label}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ══════════════════════════════════════════
+   MEMBRES
+══════════════════════════════════════════ */
+function addMember(){
+  const name=document.getElementById('new-member-name').value.trim();
+  const mc=document.getElementById('new-member-mc').value.trim();
+  const role=document.getElementById('new-member-role').value;
+  if(!name||!mc){ alert('Veuillez remplir le nom et le pseudo Minecraft.'); return; }
+  if(state.members.find(m=>m.name===name)){ alert('Ce personnage existe déjà.'); return; }
+  state.members.push({name,mc,role,joined:new Date().toLocaleDateString('fr-FR')});
+  saveAll();
+  document.getElementById('new-member-name').value='';
+  document.getElementById('new-member-mc').value='';
+  updateUserBar();
+  renderMembers();
+  renderPromoteSelect();
+}
+
+function removeMember(name){
+  if(!confirm('Retirer '+name+' de la Corporation ?')) return;
+  state.members=state.members.filter(m=>m.name!==name);
+  if(state.activeUser===name){ state.activeUser=''; }
+  saveAll();
+  updateUserBar();
+  renderMembers();
+  renderPromoteSelect();
+}
+
+function renderMembers(){
+  const grid=document.getElementById('members-grid');
+  if(!state.members.length){
+    grid.innerHTML='<div class="empty-state" style="grid-column:1/-1">Aucun membre enrôlé dans la Corporation. Recrutez vos premiers agents.</div>';
+    return;
+  }
+  grid.innerHTML=state.members.map(m=>{
+    const rd=ROLES_DEF.find(r=>r.key===m.role)||ROLES_DEF[7];
+    const objDone=Object.keys(state.checked).filter(k=>state.checked[k]).length;
+    return `<div class="member-card">
+      <button class="member-delete" onclick="removeMember('${esc(m.name)}')" title="Retirer"><i class="fa-solid fa-xmark"></i></button>
+      <div class="member-avatar" style="border-color:${rd.color};color:${rd.color}">${m.name.slice(0,2).toUpperCase()}</div>
+      <div class="member-name">${esc(m.name)}</div>
+      <span class="member-role-badge role-${m.role}" style="color:${rd.color};border-color:${rd.color}">${rd.label}</span>
+      <div class="member-mc"><i class="fa-solid fa-cube" style="margin-right:4px;color:var(--brass-dark)"></i>${esc(m.mc)}</div>
+      <div class="member-stats">
+        <div class="stat"><span class="stat-val" style="color:${rd.color}">${m.joined}</span><span class="stat-label">Enrôlé le</span></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ══════════════════════════════════════════
+   RÔLES
+══════════════════════════════════════════ */
+function renderRoles(){
+  const grid=document.getElementById('roles-grid');
+  grid.innerHTML=ROLES_DEF.map(r=>{
+    const count=state.members.filter(m=>m.role===r.key).length;
+    const names=state.members.filter(m=>m.role===r.key).map(m=>m.name).join(', ')||'—';
+    return `<div class="role-row">
+      <div class="role-color-dot" style="background:${r.color}"></div>
+      <div class="role-name" style="color:${r.color}">${r.label}</div>
+      <div class="role-desc">${r.desc}</div>
+      <div style="flex:1;font-size:12px;color:var(--parchment-muted);font-style:italic">${names}</div>
+      <div class="role-count">${count} membre${count!==1?'s':''}</div>
+    </div>`;
+  }).join('');
+  renderPromoteSelect();
+}
+
+function renderPromoteSelect(){
+  const sel=document.getElementById('promote-member');
+  if(!sel) return;
+  sel.innerHTML=state.members.map(m=>`<option value="${esc(m.name)}">${esc(m.name)}</option>`).join('');
+}
+
+function promoteMember(){
+  const name=document.getElementById('promote-member').value;
+  const role=document.getElementById('promote-role').value;
+  const m=state.members.find(m=>m.name===name);
+  if(!m) return;
+  m.role=role;
+  saveAll();
+  renderRoles();
+  renderMembers();
+  renderSidebarMembers();
+}
+
+/* ══════════════════════════════════════════
+   JOURNAL
+══════════════════════════════════════════ */
+function buildJournalObjSelect(){
+  const sel=document.getElementById('journal-obj-select');
+  if(!sel) return;
+  sel.innerHTML='<option value="">— Aucun mandat spécifique —</option>';
+  ARCS.forEach(a=>{
+    a.objectives.forEach((o,i)=>{
+      const opt=document.createElement('option');
+      opt.value=a.id+'-'+i;
+      opt.textContent='[Arc '+a.num+'] '+o.title;
+      sel.appendChild(opt);
+    });
+  });
+}
+
+function addJournalEntry(){
+  if(!state.activeUser){ alert('Choisissez votre personnage en haut de page.'); return; }
+  const text=document.getElementById('journal-text').value.trim();
+  if(!text){ alert('Veuillez rédiger un rapport.'); return; }
+  const objKey=document.getElementById('journal-obj-select').value;
+  let objLabel='';
+  if(objKey){
+    const[arcId,oIdx]=objKey.split('-').map(Number);
+    const arc=ARCS.find(a=>a.id===arcId);
+    if(arc) objLabel='[Arc '+arc.num+'] '+arc.objectives[oIdx].title;
+  }
+  const member=state.members.find(m=>m.name===state.activeUser);
+  const rd=member?ROLES_DEF.find(r=>r.key===member.role):null;
+  state.journal.unshift({
+    author: state.activeUser,
+    role: rd?rd.label:'',
+    roleColor: rd?rd.color:'var(--brass)',
+    text,
+    objLabel,
+    date: new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})
+  });
+  saveAll();
+  document.getElementById('journal-text').value='';
+  renderJournal();
+}
+
+function renderJournal(){
+  updateJournalAuthorDisplay();
+  buildJournalObjSelect();
+  const el=document.getElementById('journal-list');
+  if(!state.journal.length){
+    el.innerHTML='<div class="journal-empty">Les archives sont vides. Aucun événement n\'a encore été consigné par la Corporation.</div>';
+    return;
+  }
+  el.innerHTML=state.journal.map((e,i)=>`
+    <div class="journal-entry">
+      <div class="journal-meta">
+        <span class="journal-author" style="color:${e.roleColor||'var(--brass)'}">${esc(e.author)}</span>
+        <span class="journal-date">${e.date}</span>
+        ${e.objLabel?`<span class="journal-obj">${esc(e.objLabel)}</span>`:''}
+        <button onclick="deleteJournal(${i})" style="margin-left:auto;background:transparent;border:none;color:#5A3A20;cursor:pointer;font-size:11px" title="Supprimer"><i class="fa-solid fa-trash"></i></button>
+      </div>
+      ${e.role?`<div style="font-size:11px;color:${e.roleColor||'var(--brass)'};margin-bottom:4px;font-style:italic">${esc(e.role)}</div>`:''}
+      <div class="journal-text">${esc(e.text).replace(/\n/g,'<br>')}</div>
+    </div>
+  `).join('');
+}
+
+function deleteJournal(i){
+  if(!confirm('Supprimer cette entrée ?')) return;
+  state.journal.splice(i,1);
+  saveAll();
+  renderJournal();
+}
+
+/* ══════════════════════════════════════════
+   UTILS
+══════════════════════════════════════════ */
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ══════════════════════════════════════════
+   INIT
+══════════════════════════════════════════ */
+updateUserBar();
+updateGauge();
+renderObjectives();
+updateJournalAuthorDisplay();
+buildJournalObjSelect();
+</script>
+</body>
+</html>
